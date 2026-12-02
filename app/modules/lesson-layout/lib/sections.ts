@@ -16,7 +16,8 @@ export type LessonSectionsInput = {
 };
 
 // The lesson comes first: a Student reads the material before their own Note,
-// so the Note sits after the material and its completion, above the discussion.
+// so the Note follows the material. It sits above the completion button
+// because "Up next" leaves the page, and an unsaved Note would go with it.
 export function orderSections({
   hasVideo,
   hasContent,
@@ -30,8 +31,8 @@ export function orderSections({
     ["content", hasContent],
     ["empty", !hasVideo && !hasContent],
     ["quiz", hasQuiz && learning],
-    ["completion", learning],
     ["note", signedIn],
+    ["completion", learning],
     ["discussion", true],
   ];
   return candidates.filter(([, shown]) => shown).map(([section]) => section);
