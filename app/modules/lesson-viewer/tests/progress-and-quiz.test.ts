@@ -3,17 +3,19 @@ import * as schema from "~/db/schema";
 import { LessonProgressStatus } from "~/db/schema";
 import { addLesson, addModule, addQuiz, setUp } from "./fixtures";
 
+const NOW = new Date("2026-10-06T12:00:00.000Z");
+
 describe("lesson progress", () => {
   it("does not move a completed lesson back to in progress", () => {
     const { db, viewer, user, course } = setUp();
     const lesson = addLesson(db, addModule(db, course.id, 1).id, 1);
 
-    viewer.markLessonComplete(user.id, lesson.id);
+    viewer.markLessonComplete(user.id, lesson.id, NOW);
     viewer.markLessonInProgress(user.id, lesson.id);
 
-    expect(viewer.getLessonProgress(user.id, lesson.id)?.status).toBe(
-      LessonProgressStatus.Completed
-    );
+    const progress = viewer.getLessonProgress(user.id, lesson.id);
+    expect(progress?.status).toBe(LessonProgressStatus.Completed);
+    expect(progress?.completedAt).toBe(NOW.toISOString());
   });
 
   it("reports progress for every lesson in the course", () => {
@@ -23,7 +25,7 @@ describe("lesson progress", () => {
     const second = addLesson(db, mod.id, 2);
 
     viewer.markLessonInProgress(user.id, first.id);
-    viewer.markLessonComplete(user.id, second.id);
+    viewer.markLessonComplete(user.id, second.id, NOW);
 
     const statuses = viewer
       .getLessonProgressForCourse(user.id, course.id)
