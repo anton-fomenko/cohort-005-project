@@ -52,6 +52,24 @@ change you are reporting on trust.
 Screenshots are PR evidence: a before and an after for a change that shows in
 the UI.
 
+## Seeded users
+
+A fresh `npm run db:seed` gives these ids. Switch to one from the page itself,
+so the session cookie lands in the browser:
+
+```bash
+agent-browser eval "fetch('/api/switch-user',{method:'POST',body:new URLSearchParams({userId:'5'})}).then(r=>r.status)"
+```
+
+| id  | Who                                                                    |
+| --- | ---------------------------------------------------------------------- |
+| 1   | Alex Rivera, Admin                                                     |
+| 2   | Sarah Chen, Instructor of `introduction-to-typescript`                 |
+| 5   | Emma Wilson, Student enrolled in `introduction-to-typescript`          |
+| 10  | Bossy McBossface, Student not enrolled in `introduction-to-typescript` |
+
+In `introduction-to-typescript`, lessons 3 and 8 have a quiz.
+
 ## Two things that will bite you
 
 **Hydration lags "networkidle".** The button is in the server HTML before

@@ -34,3 +34,6 @@ Write your summary to /tmp/pr-body.md: what the ticket asked for, what you
 built, what you deliberately left out. In its Evidence section, reference each
 screenshot by its absolute path, e.g. `![after](/tmp/evidence/after.png)`. The
 workflow uploads them.
+
+When the work is committed and /tmp/pr-body.md is written, end your final
+message with <promise>COMPLETE</promise>.

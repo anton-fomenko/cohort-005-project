@@ -9,7 +9,8 @@ Review it with the code-review skill, .agents/skills/code-review/SKILL.md:
 
 Leave the human reviewer as little as possible. Fix every finding you can on
 `{{BRANCH}}`, and commit each fix through the pre-commit hook. The workflow
-pushes your commits. Leave `.github/` untouched.
+pushes your commits. Leave `.github/` untouched. Run `npm run test:mutation`
+once, after your last fix.
 
 Every finding you leave unfixed becomes an inline comment on its file and
 line. You will be asked for them as structured output.
@@ -28,5 +29,10 @@ Write your verdict on the branch, after your fixes, to /tmp/review-verdict.md:
     The retro reads this list.
 
 When the change shows in the UI, save screenshots as PNGs in /tmp/evidence/.
+agent-browser is installed; see docs/agents/agent-browser.md for driving it
+and for the seeded users.
 Reference each in the verdict by its absolute path, e.g.
 `![after](/tmp/evidence/after.png)`. The workflow uploads them.
+
+When the verdict is written, end your final message with
+<promise>COMPLETE</promise>.

@@ -163,6 +163,14 @@ jobs:
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code
 
+      - name: Install the browser
+        # The agent checks UI changes with agent-browser
+        # (docs/agents/agent-browser.md). Installing it here keeps the
+        # download out of the agent's turns.
+        run: |
+          npm install -g agent-browser
+          agent-browser install
+
       - name: Migrate and seed the database
         # The pre-commit hook runs on every commit the agent makes, and the
         # repo's checks need a database.
@@ -188,6 +196,33 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           OUTPUT_DIR: ${{ runner.temp }}
         run: npx tsx .sandcastle/agent-workflows/review/review.ts
+
+      - name: Drop any transcript that holds the agent's token
+        # This repo is public, so anyone signed in to GitHub can download its
+        # artifacts. The agent's environment holds CLAUDE_CODE_OAUTH_TOKEN; a
+        # session file that printed it is deleted rather than uploaded.
+        if: always()
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          [ -d ~/.claude/projects ] || exit 0
+          grep -rlF -- "$CLAUDE_CODE_OAUTH_TOKEN" ~/.claude/projects \
+            | while IFS= read -r file; do
+                echo "::warning::Not uploading ${file##*/}: it contains the agent's token."
+                rm -f -- "$file"
+              done
+
+      - name: Upload the agent's transcript
+        # The run log shows each tool call but not its output. The session
+        # files under ~/.claude/projects hold both, for the retro.
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-transcript
+          path: ~/.claude/projects/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Push the review's fixes
         id: push
