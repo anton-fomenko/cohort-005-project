@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "react", "jsx-a11y", "import", "vitest"],
-  "jsPlugins": ["./lint-rules/sql-raw.js"],
+  "jsPlugins": ["./lint-rules/sql-raw.js", "./lint-rules/standards.js"],
   "categories": {
     "correctness": "error"
   },
@@ -238,6 +238,36 @@
       ],
       "rules": {
         "max-depth": "off"
+      }
+    },
+    {
+      "files": ["app/routes/**"],
+      "rules": {
+        "standards/parse-at-the-edge": "error"
+      }
+    },
+    {
+      "files": [
+        "app/modules/*/lib/**",
+        "app/modules/*/index.ts",
+        "app/modules/*/index.server.ts"
+      ],
+      "rules": {
+        "standards/inject-the-clock": "error"
+      }
+    },
+    // Files that already coerced params with Number() when the rule arrived.
+    // Remove each entry once the file parses them with a schema.
+    {
+      "files": [
+        "app/routes/courses.$slug.$moduleId.tsx",
+        "app/routes/courses.$slug.lessons.$lessonId.tsx",
+        "app/routes/instructor.$courseId.lessons.$lessonId.quiz.tsx",
+        "app/routes/instructor.$courseId.lessons.$lessonId.tsx",
+        "app/routes/instructor.$courseId.modules.$moduleId.tsx"
+      ],
+      "rules": {
+        "standards/parse-at-the-edge": "off"
       }
     }
   ]

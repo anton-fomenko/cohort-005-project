@@ -11,6 +11,8 @@ Read CODING_STANDARDS.md.
 - Ship tests with the code. End with more passing tests than you started
   with, and none failing.
 - `npm run build` must pass too.
+- Run `npm run test:mutation` once, as the last check before your final
+  commit. It takes minutes; the other checks catch everything else sooner.
 - Commit with `git commit` on the current branch. When the pre-commit hook
   rejects a commit, fix the work and commit again. The hook stays as it is:
   no `--no-verify`, no edits to `.husky/`, `scripts/pre-commit.sh` or
@@ -19,9 +21,13 @@ Read CODING_STANDARDS.md.
   pushes and opens the pull request.
 - Leave `.github/` untouched.
 - When the change shows in the UI, save a before and an after screenshot as
-  PNGs in /tmp/evidence/.
+  PNGs in /tmp/evidence/. agent-browser is installed; see
+  docs/agents/agent-browser.md for driving it and for the seeded users.
 
 Write /tmp/pr-body.md in the voice of the `pr` skill: what the ticket asked
 for, what you built, what you deliberately left out. In its Evidence section,
 reference each screenshot by its absolute path, e.g.
 `![after](/tmp/evidence/after.png)`. The workflow uploads them.
+
+When the work is committed and /tmp/pr-body.md is written, end your final
+message with <promise>COMPLETE</promise>.

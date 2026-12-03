@@ -65,6 +65,8 @@ export async function runWithExtraction<T>(
     prompt: extractionPrompt,
     resumeSession: sessionId,
     output: extractionOutput,
+    // The closing tag ends the extraction, so Sandcastle reports it as done.
+    completionSignal: `</${output.tag}>`,
   });
 
   return { ...produce, output: extraction.output };

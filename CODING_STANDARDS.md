@@ -42,9 +42,17 @@ Test setup calls the module's own functions. When the function you need does
 not exist, add it to the module rather than inserting rows directly, so a
 change to how the module stores its data leaves its tests alone.
 
+The exception is a row the module only reads and no module writes yet (a
+lesson, a quiz, a watch event). Insert it from a fixtures file in the module's
+`tests/` folder, as `instructor-analytics` does.
+
 ## Keep files under 5000 tokens
 
 Keep every file under 5000 tokens.
+
+When a file the change touches is already over, split it first, in a commit of
+its own that only moves code. The change goes in the next commit, so a
+reviewer reads the move and the change apart.
 
 ## Wrap related writes in a transaction
 
