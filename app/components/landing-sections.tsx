@@ -5,7 +5,7 @@ import { Button } from "~/components/ui/button";
 
 export function LandingHero() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-24 text-left">
+    <section className="mx-auto max-w-6xl px-6 py-24">
       <h1 className="max-w-3xl text-5xl font-bold tracking-tight sm:text-6xl">
         Learn to code,
         <br />
@@ -15,7 +15,7 @@ export function LandingHero() {
         Structured courses built by experienced instructors. Track your
         progress, take quizzes, and build real-world skills.
       </p>
-      <div className="mt-10 flex items-center justify-start gap-4">
+      <div className="mt-10 flex items-center gap-4">
         <Button asChild size="lg">
           <Link to="/courses">
             Browse Courses
@@ -37,7 +37,7 @@ function Stat({
   label: string;
 }) {
   return (
-    <div className="flex items-center gap-4 text-left">
+    <div className="flex items-center gap-4">
       <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary/10">
         <Icon className="size-6 text-primary" />
       </div>
@@ -70,7 +70,7 @@ export function LandingStats({
 export function LandingFooter() {
   return (
     <footer className="border-t border-border py-8">
-      <div className="mx-auto max-w-6xl px-6 text-left text-sm text-muted-foreground">
+      <div className="mx-auto max-w-6xl px-6 text-sm text-muted-foreground">
         Cadence
       </div>
     </footer>

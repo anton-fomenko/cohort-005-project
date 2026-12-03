@@ -4,6 +4,8 @@ import { MemoryRouter } from "react-router";
 import type { ReactNode } from "react";
 import { LandingFooter, LandingHero, LandingStats } from "./landing-sections";
 
+const CENTRING = ["text-center", "mx-auto"];
+
 function render(node: ReactNode) {
   return renderToStaticMarkup(<MemoryRouter>{node}</MemoryRouter>);
 }
@@ -19,26 +21,26 @@ function textOf(markup: string) {
     .trim();
 }
 
-function countWith(markup: string, className: string) {
-  return classLists(markup).filter((list) => list.includes(className)).length;
+function centredClasses(markup: string) {
+  return classLists(markup).flatMap((list) =>
+    list.filter((name) => CENTRING.includes(name))
+  );
 }
 
 describe("LandingHero", () => {
   const markup = render(<LandingHero />);
 
-  it("left-aligns the headline, subtitle and call to action", () => {
-    expect(classLists(markup)[0]).toContain("text-left");
-    expect(countWith(markup, "text-center")).toBe(0);
-    const ctaRows = classLists(markup).filter((list) =>
-      list.includes("justify-start")
-    );
-    expect(ctaRows).toHaveLength(1);
-    expect(ctaRows[0]).not.toContain("justify-center");
-  });
-
   it("centres only the page-width container, not the content in it", () => {
     expect(classLists(markup)[0]).toContain("mx-auto");
-    expect(countWith(markup, "mx-auto")).toBe(1);
+    expect(centredClasses(markup)).toEqual(["mx-auto"]);
+  });
+
+  it("does not centre the call to action row", () => {
+    // The button centres its own label; only a flex row around it would centre the button.
+    const centredRows = classLists(markup).filter(
+      (list) => list.includes("justify-center") && !list.includes("inline-flex")
+    );
+    expect(centredRows).toEqual([]);
   });
 
   it("links the call to action to the course catalogue", () => {
@@ -50,18 +52,8 @@ describe("LandingHero", () => {
 describe("LandingStats", () => {
   const markup = render(<LandingStats totalCourses={4} totalCategories={5} />);
 
-  it("puts each icon beside its value, left-aligned", () => {
-    const rows = classLists(markup).filter(
-      (list) => list.includes("flex") && list.includes("text-left")
-    );
-    expect(rows).toHaveLength(3);
-    expect(countWith(markup, "text-center")).toBe(0);
-  });
-
-  it("does not centre the icon tiles", () => {
-    const tiles = classLists(markup).filter((list) => list.includes("size-12"));
-    expect(tiles).toHaveLength(3);
-    for (const tile of tiles) expect(tile).not.toContain("mx-auto");
+  it("centres only the page-width grid, not the stats in it", () => {
+    expect(centredClasses(markup)).toEqual(["mx-auto"]);
   });
 
   it("shows the course and category counts", () => {
@@ -74,9 +66,8 @@ describe("LandingStats", () => {
 describe("LandingFooter", () => {
   const markup = render(<LandingFooter />);
 
-  it("left-aligns the footer text", () => {
-    expect(countWith(markup, "text-left")).toBe(1);
-    expect(countWith(markup, "text-center")).toBe(0);
+  it("centres only the page-width container, not the footer text", () => {
+    expect(centredClasses(markup)).toEqual(["mx-auto"]);
     expect(textOf(markup)).toBe("Cadence");
   });
 });
